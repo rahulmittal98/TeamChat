@@ -44,7 +44,7 @@ export const authenticate = async (req, res, next) =>{
         if(!user){
             return res.status(401).json({
                 success: false,
-                messaage: "User no longer exists"
+                message: "User no longer exists"
             })
         }
 

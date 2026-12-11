@@ -12,7 +12,7 @@ export const getMessages = async(req, res)=>{
             data: messages
         })
     }catch(error){
-
+        console.error("Error fetching messages:", error);
         res.status(500).json({
             success: false,
             message: "Failed to fetch messages",
@@ -49,7 +49,7 @@ export const createMessage = async(req, res)=>{
         console.error("Error creating message:", error);
         res.status(500).json({
             succcess: false,
-            message: "Faield to create message."
+            message: "Failed to create message."
         })
     }
 

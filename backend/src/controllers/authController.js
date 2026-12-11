@@ -4,6 +4,7 @@ import validator from "validator";
 import jwt from "jsonwebtoken"
 
 export const registerUser = async (req, res)=>{
+    
     try{
         const {name, email, password, jobTitle, team} = req.body;
 
@@ -177,7 +178,7 @@ export const loginUser = async (req, res)=>{
     }
 }
 
-export const getPorfile = async (req, res)=>{
+export const getProfile = async (req, res)=>{
     try{
         return res.status(200).json({
             success: true, 
