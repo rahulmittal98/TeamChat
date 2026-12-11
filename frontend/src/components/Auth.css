@@ -367,9 +367,15 @@
     min-height: 47px;
 }
 
-@media (min-width: 721px) {
+/* @media (min-width: 721px) {
     .auth-form-section:has(#register-name) {
         padding-top: 35px;
         padding-bottom: 35px;
     }
+} */
+
+
+.auth-layout-wrapper {
+    width: 100%;
+    min-height: 100vh;
 }

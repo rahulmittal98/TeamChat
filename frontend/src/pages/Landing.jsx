@@ -5,30 +5,9 @@ import "./Landing.css";
 function Landing() {
     return (
         <div className="landing-page">
-
-            {/* Navigation */}
-            <header className="landing-header">
-                <Link to="/" className="brand">
-                    <span className="brand-icon">T</span>
-                    TeamChat
-                </Link>
-
-                <nav className="landing-nav">
-                    <a href="#features">Features</a>
-                    <Link to="/login" className="nav-login">
-                        Login
-                    </Link>
-                    <Link to="/register" className="nav-register">
-                        Get Started
-                    </Link>
-                </nav>
-            </header>
-
             <main>
-
                 {/* Hero Section */}
                 <section className="landing-hero">
-
                     <div className="hero-content">
                         <span className="hero-tag">
                             ✨ Collaboration made simple
@@ -65,7 +44,6 @@ function Landing() {
                     {/* Workspace Preview */}
                     <div className="hero-visual">
                         <div className="workspace-card">
-
                             <div className="workspace-topbar">
                                 <div className="window-dots">
                                     <span></span>
@@ -77,7 +55,6 @@ function Landing() {
                             </div>
 
                             <div className="workspace-body">
-
                                 <aside className="workspace-sidebar">
                                     <h4>Workspace</h4>
                                     <p className="active-channel">▦ General</p>
@@ -142,7 +119,6 @@ function Landing() {
 
                 {/* Features */}
                 <section className="landing-features" id="features">
-
                     <div className="section-heading">
                         <span className="section-eyebrow">
                             MADE FOR TEAMWORK
@@ -160,7 +136,6 @@ function Landing() {
                     </div>
 
                     <div className="feature-grid">
-
                         <article className="feature-card">
                             <div className="feature-icon purple-icon">
                                 💬
@@ -211,7 +186,6 @@ function Landing() {
                                 Get productive →
                             </span>
                         </article>
-
                     </div>
                 </section>
 
@@ -234,21 +208,7 @@ function Landing() {
                         Create Your Account <span>→</span>
                     </Link>
                 </section>
-
             </main>
-
-            {/* Footer */}
-            <footer className="landing-footer">
-                <Link to="/" className="brand">
-                    <span className="brand-icon">T</span>
-                    TeamChat
-                </Link>
-
-                <p>
-                    © 2026 TeamChat. Built for better teamwork.
-                </p>
-            </footer>
-
         </div>
     );
 }

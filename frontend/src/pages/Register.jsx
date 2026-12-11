@@ -1,9 +1,12 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import "./Auth.css";
+import { Link,useNavigate } from "react-router-dom";
+import "../components/Auth.css";
+import api from "../services/api";
 
-function Register({ onRegisterSuccess }) {
+function Register() {
+
+    const navigate = useNavigate();
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -20,37 +23,18 @@ function Register({ onRegisterSuccess }) {
         setIsLoading(true);
 
         try {
-            const response = await fetch(
-                "http://localhost:5000/api/auth/register",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        name,
-                        email,
-                        password,
-                        jobTitle,
-                        team
-                    })
-                }
-            );
+            const response = await api.post("/api/auth/register", {
+                name, 
+                email,
+                password,
+                jobTitle,
+                team
+            })
 
-            const result = await response.json();
-
-            if (!response.ok) {
-                throw new Error(
-                    result.message || "Registration failed"
-                );
-            }
-
-            onRegisterSuccess();
+            navigate("/login", { replace: true });
 
         } catch (error) {
-            setError(
-                error.message || "Something went wrong. Please try again."
-            );
+            setError(error.response?.data?.message || error.message || "Something went wrong. Please try again.");
         } finally {
             setIsLoading(false);
         }

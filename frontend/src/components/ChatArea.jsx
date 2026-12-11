@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from "react";
 import "./ChatArea.css";
+import api from "../services/api";
 
 function ChatArea() {
     const [message, setMessage] = useState("");
@@ -12,30 +13,10 @@ function ChatArea() {
     useEffect(() => {
         async function fetchMessages() {
             try {
-                const token = localStorage.getItem("token");
 
-                if (!token) {
-                    throw new Error(
-                        "Authentication token not found. Please login again."
-                    );
-                }
+                const response = await api.get("/api/messages");
 
-                const response = await fetch(
-                    "http://localhost:5000/api/messages",
-                    {
-                        headers: {
-                            Authorization: `Bearer ${token}`
-                        }
-                    }
-                );
-
-                const result = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(
-                        result.message || "Failed to fetch messages"
-                    );
-                }
+                const result = response.data;
 
                 setMessages(
                     Array.isArray(result.data) ? result.data : []
@@ -43,7 +24,7 @@ function ChatArea() {
 
             } catch (error) {
                 console.error("Error fetching messages:", error);
-                setError(error.message);
+                setError(error.response?.data?.message || error.message);
             }
         }
 
@@ -60,35 +41,12 @@ function ChatArea() {
             setError("");
             setIsSending(true);
 
-            const token = localStorage.getItem("token");
-
-            if (!token) {
-                throw new Error(
-                    "Authentication token not found. Please login again."
-                );
-            }
-
-            const response = await fetch(
-                "http://localhost:5000/api/messages",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        Authorization: `Bearer ${token}`
-                    },
-                    body: JSON.stringify({
+            const response = await api.post("/api/messages",{
                         text: message.trim()
-                    })
-                }
+                    }
             );
 
-            const result = await response.json();
-
-            if (!response.ok) {
-                throw new Error(
-                    result.message || "Failed to send message"
-                );
-            }
+            const result = response.data;
 
             // Add the saved message returned by backend
             setMessages((prevMessages) => [
@@ -101,7 +59,7 @@ function ChatArea() {
 
         } catch (error) {
             console.error("Error sending message:", error);
-            setError(error.message);
+            setError(error.response?.data?.message || error.message);
 
         } finally {
             setIsSending(false);

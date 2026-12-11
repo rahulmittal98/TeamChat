@@ -1,7 +1,11 @@
 
 import "./Sidebar.css";
+import { useAuth } from "../context/AuthContext";
 
-function Sidebar({ onLogout, currentUser }) {
+function Sidebar() {
+
+    const { currentUser, logOut } = useAuth();
+
     const userName = currentUser?.name || "User"
     const userInitial = userName.charAt(0).toUpperCase()
     return (
@@ -84,7 +88,7 @@ function Sidebar({ onLogout, currentUser }) {
                     <span className="profile-status"></span>
                 </div>
 
-                <button className="sidebar-logout" onClick={onLogout}>
+                <button className="sidebar-logout" onClick={logOut}>
                     <span>↪</span>
                     Logout
                 </button>

@@ -1,9 +1,13 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import "./Auth.css";
+import "../components/Auth.css";
+import { useAuth } from "../context/AuthContext";
+import api from "../services/api";
 
-function Login({ onLoginSuccess }) {
+function Login() {
+
+    const {loginSuccess} = useAuth();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
@@ -16,28 +20,19 @@ function Login({ onLoginSuccess }) {
         setIsLoading(true);
 
         try {
-            const response = await fetch(
-                "http://localhost:5000/api/auth/login",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({ email, password })
-                }
-            );
+            const response = await api.post("api/auth/login",{
+                email,
+                password
+            });
 
-            const result = await response.json();
-
-            if (!response.ok) {
-                throw new Error(result.message || "Login failed");
-            }
+            const result = await response.data;
 
             localStorage.setItem("token", result.token);
-            onLoginSuccess();
+
+            await loginSuccess();
 
         } catch (error) {
-            setError(error.message);
+            setError(error.response?.data?.message || error.message || "Login failed");
         } finally {
             setIsLoading(false);
         }
